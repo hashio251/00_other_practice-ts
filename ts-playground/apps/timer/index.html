@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>タイマー/ストップウォッチ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>タイマー/ストップウォッチ</h1>
+
+        <!-- モード切り替え -->
+        <div class="mode-switch">
+            <button id="stopwatchMode" class="mode-btn active">ストップウォッチ</button>
+            <button id="timerMode" class="mode-btn">タイマー</button>
+        </div>
+
+        <!-- タイマー表示 -->
+        <div id="display" class="display">00:00:00</div>
+
+        <!-- タイマー設定（タイマーモードのみ表示） -->
+        <div id="timerSettings" class="timer-settings">
+            <h3>時間設定</h3>
+            <div class="time-inputs">
+                <label>
+                    <span>分</span>
+                    <input type="number" id="minutes" min="0" max="59" value="1">
+                </label>
+                <label>
+                    <span>秒</span>
+                    <input type="number" id="seconds" min="0" max="59" value="0">
+                </label>
+            </div>
+            <button id="setTimerBtn" class="btn btn-secondary">設定</button>
+        </div>
+
+        <!-- コントロールボタン -->
+        <div class="controls">
+            <button id="startBtn" class="btn btn-start">スタート</button>
+            <button id="stopBtn" class="btn btn-stop">ストップ</button>
+            <button id="resetBtn" class="btn btn-reset">リセット</button>
+            <button id="lapBtn" class="btn btn-lap">ラップ</button>
+        </div>
+
+        <!-- ラップタイム（ストップウォッチモードのみ表示） -->
+        <div id="laps" class="laps">
+            <h3>ラップタイム</h3>
+            <ul id="lapList"></ul>
+        </div>
+    </div>
+    <script type="module" src="./app.ts"></script>
+</body>
+</html>

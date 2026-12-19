@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Note &amp; Do</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="workspace">
+    <header class="page-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">✓</span>
+        <div>
+          <p class="brand-label">メモ &amp; Todo</p>
+          <h1>Note &amp; Do<span>.</span></h1>
+        </div>
+      </div>
+      <p class="storage-label"><span aria-hidden="true"></span> Todoとメモを使い分ける</p>
+    </header>
+
+    <div class="board">
+      <section class="panel todo-panel" aria-labelledby="todoHeading">
+        <div class="panel-header">
+          <div class="section-title">
+            <span class="section-icon todo-icon" aria-hidden="true">✓</span>
+            <div>
+              <h2 id="todoHeading">Todo</h2>
+              <p id="remaining" aria-live="polite">残り 0件</p>
+            </div>
+          </div>
+          <span id="todoCount" class="count-label">0件</span>
+        </div>
+
+        <div class="progress-area">
+          <div class="progress-label">
+            <span>完了状況</span>
+            <span id="progressLabel">0 / 0件</span>
+          </div>
+          <progress id="todoProgress" value="0" max="100" aria-label="Todoの完了率"></progress>
+        </div>
+
+        <form id="todoForm" class="todo-form">
+          <label class="visually-hidden" for="todoInput">Todoの内容</label>
+          <input id="todoInput" type="text" placeholder="何をする？" autocomplete="off">
+          <button class="button primary" type="submit">＋ 追加</button>
+        </form>
+
+        <p id="todoMessage" class="message" role="status" hidden></p>
+
+        <div class="filters" role="group" aria-label="Todoの絞り込み">
+          <button type="button" id="filterAll" class="active" aria-pressed="true">すべて</button>
+          <button type="button" id="filterActive" aria-pressed="false">未完了</button>
+          <button type="button" id="filterCompleted" aria-pressed="false">完了済み</button>
+        </div>
+
+        <ul id="todoList" class="todo-list" aria-label="Todo一覧"></ul>
+
+        <footer class="panel-footer">
+          <button type="button" class="text-button" id="clearCompletedBtn">完了済みを削除</button>
+        </footer>
+      </section>
+
+      <section class="panel memo-panel" aria-labelledby="memoHeading">
+        <div class="panel-header">
+          <div class="section-title">
+            <span class="section-icon memo-icon" aria-hidden="true">✎</span>
+            <div>
+              <h2 id="memoHeading">メモ</h2>
+              <p>アイデア・気づきの記録</p>
+            </div>
+          </div>
+          <span id="memoCount" class="count-label">0件</span>
+        </div>
+
+        <form id="memoForm" class="memo-form">
+          <label class="visually-hidden" for="memoInput">メモの内容</label>
+          <textarea id="memoInput" rows="3" placeholder="思いついたことをメモする…"></textarea>
+          <div class="memo-form-footer">
+            <button class="button memo-add" type="submit">＋ メモを追加</button>
+          </div>
+        </form>
+
+        <p id="memoMessage" class="message" role="status" hidden></p>
+        <ul id="memoList" class="memo-list" aria-label="メモ一覧"></ul>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="./app.ts"></script>
+</body>
+</html>
