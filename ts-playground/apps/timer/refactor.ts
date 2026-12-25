@@ -9,8 +9,8 @@ type Mode = "stopwatch" | "timer";
 const displayEl = getElement("display", HTMLDivElement);
 const startBtn = getElement("startBtn", HTMLButtonElement);
 const stopBtn = getElement("stopBtn", HTMLButtonElement);
-
-
+const resetBtn = getElement("resetBtn", HTMLButtonElement);
+const stopwatchModeBtn = getElement("stopwatchMode", HTMLButtonElement);
 
 
 
@@ -18,9 +18,6 @@ const stopBtn = getElement("stopBtn", HTMLButtonElement);
 
 
 // HTML要素の取得
-
-const resetBtn = document.getElementById("resetBtn") as HTMLButtonElement;
-const stopwatchModeBtn = document.getElementById("stopwatchMode") as HTMLButtonElement;
 const timerModeBtn = (
   document.getElementById("timerMode") ?? document.getElementById("timeMode")
 ) as HTMLButtonElement;
