@@ -6,8 +6,9 @@ interface Lap {
 
 type Mode = "stopwatch" | "timer";
 
-
-
+const displayEl = getElement("display", HTMLDivElement);
+const startBtn = getElement("startBtn", HTMLButtonElement);
+const stopBtn = getElement("stopBtn", HTMLButtonElement);
 
 
 
@@ -17,9 +18,7 @@ type Mode = "stopwatch" | "timer";
 
 
 // HTML要素の取得
-const displayEl = document.getElementById("display") as HTMLDivElement;
-const startBtn = document.getElementById("startBtn") as HTMLButtonElement;
-const stopBtn = document.getElementById("stopBtn") as HTMLButtonElement;
+
 const resetBtn = document.getElementById("resetBtn") as HTMLButtonElement;
 const stopwatchModeBtn = document.getElementById("stopwatchMode") as HTMLButtonElement;
 const timerModeBtn = (
